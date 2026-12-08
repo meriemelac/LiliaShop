@@ -3,14 +3,16 @@ import { FormsModule } from '@angular/forms';
 import { SellerService } from '../services/seller.service';
 import { HttpClientModule } from '@angular/common/http';
 import { signUp } from '../data-type';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-seller-auth',
-  imports: [FormsModule, HttpClientModule],
+  imports: [FormsModule, NgIf, HttpClientModule],
   templateUrl: './seller-auth.component.html',
   styleUrl: './seller-auth.component.css',
 })
 export class SellerAuthComponent implements OnInit {
+  showLogin = false
   constructor(private seller: SellerService) {
   }
 
@@ -22,6 +24,18 @@ export class SellerAuthComponent implements OnInit {
     this.seller.userSignUp(data).subscribe({
       error: (error: unknown) => console.error('Seller sign-up failed', error)
     });
+  }
+
+  login(data: signUp): void {
+    console.warn(data)
+  }
+
+  openLogin(){
+    this.showLogin = true
+  }
+
+  openSignUp(){
+    this.showLogin = false
   }
 
 }
