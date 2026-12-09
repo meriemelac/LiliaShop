@@ -29,10 +29,15 @@ export class HeaderComponent {
             this.menuType = 'seller'
           } else {
             this.menuType = 'default'
-          }
-
+          }          
         }
       }
     });
   }
+
+  logout(){
+    localStorage.removeItem('seller')
+    this.route.navigate(['/'])
+  }
+
 }
