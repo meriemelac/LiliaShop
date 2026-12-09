@@ -1,17 +1,19 @@
 
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser, NgIf, NgSwitch, NgSwitchCase } from '@angular/common';
+import { isPlatformBrowser, NgIf, NgSwitch, NgSwitchCase, TitleCasePipe } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, NgIf, NgSwitch, NgSwitchCase],
+  imports: [RouterLink, NgIf, NgSwitch, NgSwitchCase, TitleCasePipe],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
-  menuType: String = 'default'
+  menuType: string = 'default';
+  sellerName: string = "";
+
 
   constructor(
     private route: Router,
@@ -25,10 +27,12 @@ export class HeaderComponent {
         if (isPlatformBrowser(this.platformId)) {
 
           if (localStorage.getItem('seller') && val.url.includes('seller')) {
-            console.warn("this is seller area");
-            this.menuType = 'seller'
+            let sellerStore = localStorage.getItem('seller');
+            let sellerData = sellerStore && JSON.parse(sellerStore)[0];
+            this.sellerName = sellerData.name;
+            this.menuType = 'seller';
           } else {
-            this.menuType = 'default'
+            this.menuType = 'default';
           }          
         }
       }
