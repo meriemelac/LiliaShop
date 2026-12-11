@@ -1,6 +1,8 @@
 import { HttpClientModule } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ProductService } from '../services/product.service';
+import { product } from '../data-type';
 
 @Component({
   selector: 'app-seller-add-product',
@@ -9,8 +11,19 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './seller-add-product.component.css',
 })
 export class SellerAddProductComponent {
+  addProductMessage: string | undefined;
+  constructor(private product: ProductService){}
 
-  submit(data: object){
-    console.warn(data)
+  submit(data: product){
+    this.product.addProduct(data).subscribe((result)=>{
+      console.warn(result)
+      if(result){
+        this.addProductMessage = "Product is added successfully";
+      }
+    });
+
+    setTimeout(() => {
+      this.addProductMessage = undefined
+    }, 3000)
   }
 }

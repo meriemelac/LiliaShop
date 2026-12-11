@@ -32,4 +32,10 @@ body{
 
 .error-p{
     color: red;
+    text-align: center;
+}
+
+.success-p{
+    color: green;
+    text-align: center;
 }
