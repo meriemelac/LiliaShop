@@ -1,5 +1,6 @@
 <div class="product-list">
     <h1>Products List</h1>
+    <p class="success-p">{{productMessage}}</p>
     <table>
         <thead>
             <tr>
@@ -9,6 +10,7 @@
                 <th>Category</th>
                 <th>Color</th>
                 <th>Description</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -19,6 +21,7 @@
                 <td>{{item.category}}</td>
                 <td>{{item.color}}</td>
                 <td>{{item.description}}</td>
+                <td><button (click)="deleteProduct(item.id)">Delete</button></td>
             </tr>
         </tbody>
     </table>
