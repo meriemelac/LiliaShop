@@ -1,6 +1,6 @@
 <div class="product-list">
     <h1>Products List</h1>
-    <p class="success-p">{{productMessage}}</p>
+    <p class="success-p">{{ productMessage }}</p>
     <table>
         <thead>
             <tr>
@@ -21,7 +21,9 @@
                 <td>{{item.category}}</td>
                 <td>{{item.color}}</td>
                 <td>{{item.description}}</td>
-                <td><button (click)="deleteProduct(item.id)">Delete</button></td>
+                <td>
+                    <fa-icon [icon]="iconDelete" (click)="deleteProduct(item.id)"></fa-icon>
+                </td>
             </tr>
         </tbody>
     </table>

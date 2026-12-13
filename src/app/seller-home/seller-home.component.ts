@@ -2,16 +2,19 @@ import { Component } from '@angular/core';
 import { ProductService } from '../services/product.service';
 import { product } from '../data-type';
 import { NgFor } from '@angular/common';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faTrashCan } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-seller-home',
-  imports: [NgFor],
+  imports: [NgFor, FontAwesomeModule],
   templateUrl: './seller-home.component.html',
   styleUrl: './seller-home.component.css',
 })
 export class SellerHomeComponent {
 productList: product[] = [];  
 productMessage: undefined | string;
+iconDelete = faTrashCan
 
 constructor(private product: ProductService) { }
 
