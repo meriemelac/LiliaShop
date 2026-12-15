@@ -4,23 +4,17 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from '../services/product.service';
 import { product } from '../data-type';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-seller-update-product',
-  imports: [FormsModule, HttpClientModule],
+  imports: [FormsModule, HttpClientModule, NgIf],
   templateUrl: './seller-update-product.component.html',
   styleUrl: './seller-update-product.component.css',
 })
 export class SellerUpdateProductComponent {
-  productData: product = {
-    id: 0,
-    name: '',
-    price: 0,
-    category: '',
-    color: '',
-    image: '',
-    description: ''
-  };
+  productData: undefined | product;
+  productMessageUpdate: undefined | string;
 
   constructor(private route: ActivatedRoute, private product: ProductService) {}
 
@@ -33,7 +27,19 @@ export class SellerUpdateProductComponent {
     }
   }
 
-  submit(data: product): void {
-
+  submit(data: product) {
+  if (this.productData) {
+    data.id = this.productData.id;
   }
+
+  this.product.updateProduct(data).subscribe((result) => {
+    if (result) {
+      this.productMessageUpdate = 'Product has been updated';
+
+      setTimeout(() => {
+        this.productMessageUpdate = undefined;
+      }, 3000);
+    }
+  });
+}
 }
