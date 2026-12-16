@@ -39,3 +39,13 @@ body{
     color: green;
     text-align: center;
 }
+
+.carousel-caption{
+    background-color: #0000007d;
+    border-radius: 10px;
+}
+
+.carousel-control-next-icon, .carousel-control-prev-icon{
+    background-color: #0000007d;
+    border-radius: 50%;
+}

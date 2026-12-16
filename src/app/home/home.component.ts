@@ -1,12 +1,22 @@
 import { Component } from '@angular/core';
 import { NgbCarousel, NgbSlide } from '@ng-bootstrap/ng-bootstrap/carousel';
+import { ProductService } from '../services/product.service';
+import { product } from '../data-type';
+import { NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-home',
-  imports: [NgbCarousel, NgbSlide],
+  imports: [NgbCarousel, NgbSlide, NgFor],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
 export class HomeComponent {
-  images = [944, 1011, 984].map((n) => `https://picsum.photos/id/${n}/900/500`);
+  popularProducts: undefined | product[];
+  constructor(private product: ProductService){}
+
+  ngOnInit(): void {
+    this.product.popularProducts().subscribe((data)=>{
+      this.popularProducts = data;
+    })
+  }
 }
