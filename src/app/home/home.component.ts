@@ -12,11 +12,15 @@ import { NgFor } from '@angular/common';
 })
 export class HomeComponent {
   popularProducts: undefined | product[];
+  trendyProducts: undefined | product[];
   constructor(private product: ProductService){}
 
   ngOnInit(): void {
     this.product.popularProducts().subscribe((data)=>{
       this.popularProducts = data;
+    })
+    this.product.trendyProducts().subscribe((data)=>{
+      this.trendyProducts = data;
     })
   }
 }
