@@ -1,23 +1,27 @@
 
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser, NgIf, NgSwitch, NgSwitchCase, TitleCasePipe } from '@angular/common';
+import { isPlatformBrowser, NgFor, NgIf, NgSwitch, NgSwitchCase, TitleCasePipe } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
+import { ProductService } from '../services/product.service';
+import { product } from '../data-type';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, NgIf, NgSwitch, NgSwitchCase, TitleCasePipe],
+  imports: [RouterLink, NgIf, NgSwitch, NgSwitchCase, TitleCasePipe, NgFor],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
   menuType: string = 'default';
   sellerName: string = "";
+  searchResult: undefined | product[]
 
 
   constructor(
     private route: Router,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private product: ProductService
   ) {
     this.route.events.subscribe((val: any) => {
 
@@ -44,4 +48,16 @@ export class HeaderComponent {
     this.route.navigate(['/'])
   }
 
+  searchProduct(query: KeyboardEvent){
+    if(query){
+      const element = query.target as HTMLInputElement;
+      this.product.searchProduct(element.value).subscribe((result)=>{
+        this.searchResult = result
+      })
+    }
+  }
+
+  hideSearch(){
+    this.searchResult = undefined
+  }
 }

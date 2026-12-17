@@ -52,3 +52,23 @@ h1 a{
     color: blueviolet;
     text-decoration: none;
 }
+
+.search-result-list{
+    position: absolute;
+    top: 40px;
+    z-index: 10;
+    display: list-item !important;
+    border: 1px solid blueviolet;
+    background-color: aliceblue;
+    width: 300px;
+}
+
+.search-result-list li{
+    padding: 5px;
+    border: 1px solid blueviolet;
+}
+
+.search-result-list li a{
+    cursor: pointer;
+    color: black;
+}
