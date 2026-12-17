@@ -1,11 +1,15 @@
-<div class="row search-item">
+<div class="row search-item" *ngFor="let item of SearchResult">
     <div class="col-sm-3">
-        <img src="https://m.media-amazon.com/images/I/81zLDfXdsfL.jpg" alt="">
+        <img [src]="item.image" alt="item.name">
     </div>
     <div class="col-sm-8 details">
-        <h6>Product Name</h6>
-        <p><b>Price: 20</b></p>
-        <p><span>Color: Red</span><span>Category: Headset</span></p>
-        <p>Description</p>
+        <h6>{{item.name}}</h6>
+        <p><b>Price: {{item.price}}</b></p>
+        <p><span>Color: {{item.color}}</span><span>Category: {{item.category}}</span></p>
+        <p>{{item.description}}</p>
     </div>
+</div>
+
+<div *ngIf="SearchResult == undefined">
+    <p>No product for this search</p>
 </div>
