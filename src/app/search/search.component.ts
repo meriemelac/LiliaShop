@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router'; 
+import { ActivatedRoute, RouterLink } from '@angular/router'; 
 import { ProductService } from '../services/product.service';
 import { product } from '../data-type';
 import { NgFor, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-search',
-  imports: [NgFor, NgIf],
+  imports: [NgFor, NgIf, RouterLink],
   templateUrl: './search.component.html',
   styleUrl: './search.component.css',
 })
