@@ -2,10 +2,14 @@
 	<ngb-carousel>
 		<ng-template *ngFor="let item of popularProducts" ngbSlide>
 			<div class="picsum-img-wrapper">
-				<img class="popolar_product_image" [src]="item.image" [alt]="item.name" />
+				<a routerLink='/product-details/{{item.id}}'>
+					<img class="popolar_product_image" [src]="item.image" [alt]="item.name" />
+				</a>
 			</div>
 			<div class="carousel-caption">
-				<h3>{{item.name}}</h3>
+				<a routerLink='/product-details/{{item.id}}'>
+					<h3>{{item.name}}</h3>
+				</a>				
 				<p>{{item.description}}</p>
 			</div>
 		</ng-template>
@@ -29,7 +33,7 @@
 						</div>
 					</div>
 					<div class="product-footer">
-						<a href="">View details</a>
+						<a routerLink='/product-details/{{item.id}}'>View details</a>						
 						<a href="">Add to cart</a>
 					</div>
 				</div>

@@ -3,10 +3,11 @@ import { NgbCarousel, NgbSlide } from '@ng-bootstrap/ng-bootstrap/carousel';
 import { ProductService } from '../services/product.service';
 import { product } from '../data-type';
 import { NgFor } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [NgbCarousel, NgbSlide, NgFor],
+  imports: [NgbCarousel, NgbSlide, NgFor, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })

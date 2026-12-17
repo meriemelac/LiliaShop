@@ -12,7 +12,8 @@ import { NgIf } from '@angular/common';
 })
 export class ProductDetailsComponent {
 
-  productDetails: undefined | product
+  productDetails: undefined | product;
+  productQuantity: number=1;
 
   constructor(private activeRoute: ActivatedRoute, private product: ProductService){}
 
@@ -21,5 +22,14 @@ export class ProductDetailsComponent {
     id && this.product.getProduct(id).subscribe((result)=>{
       this.productDetails = result
     })
+  }
+
+  handleQuantity(val: string){
+    if(this.productQuantity<20 && val=='plus'){
+      this.productQuantity += 1
+    }
+    else if(this.productQuantity>1 && val=='min'){
+      this.productQuantity -= 1
+    }
   }
 }
