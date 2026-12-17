@@ -3,10 +3,11 @@
     <div *ngIf="menuType==='default'" class="nav-search">
         <input 
             type="text"
+            #searchInput
             (keyup)="searchProduct($event)" 
             (blur)="hideSearch()"
             placeholder="Search Products">
-        <button>Search</button>
+        <button (click)="submitSearch(searchInput.value)" >Search</button>
         <ul class="search-result-list" *ngIf="searchResult">
             <li *ngFor="let item of searchResult">
                 <a>{{ item.name }}</a>
