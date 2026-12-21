@@ -15,6 +15,7 @@ import { product } from '../data-type';
 export class HeaderComponent {
   menuType: string = 'default';
   sellerName: string = "";
+  userName: string = "";
   searchResult: undefined | product[]
 
 
@@ -35,6 +36,12 @@ export class HeaderComponent {
             let sellerData = sellerStore && JSON.parse(sellerStore)[0];
             this.sellerName = sellerData.name;
             this.menuType = 'seller';
+          }
+          else if(localStorage.getItem('user')){
+            let userStore = localStorage.getItem('user');
+            let userData = userStore && JSON.parse(userStore);
+            this.userName = userData.name;
+            this.menuType = 'user'
           } else {
             this.menuType = 'default';
           }          
@@ -46,6 +53,11 @@ export class HeaderComponent {
   logout(){
     localStorage.removeItem('seller')
     this.route.navigate(['/'])
+  }
+
+  userLogout(){
+    localStorage.removeItem('user')
+    this.route.navigate(['/user-auth'])
   }
 
   searchProduct(query: KeyboardEvent){
