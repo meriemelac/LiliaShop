@@ -24,7 +24,7 @@ export class UserAuthComponent {
   }
 
   login(data: login){
-
+    this.user.userLogin(data)
   }
 
   openLogin(){
