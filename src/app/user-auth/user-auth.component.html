@@ -30,21 +30,31 @@
     <div *ngIf="showLogin" class="login">
         <h1>User Login</h1>
         <form #userLogin="ngForm" class="common-form" (ngSubmit)="login(userLogin.value)">
+            <p class="error-p">{{authError}}</p>
             <input  
                 type="email" 
                 class="form-input"
                 name="email" 
                 placeholder="Enter User Email"
                 ngModel
+                email
+                #email="ngModel"
+                required
             >
+            <p><span class="error-p" *ngIf="email.invalid && email.touched">Please enter valid input</span></p>
             <input  
                 type="password" 
                 class="form-input"
                 name="password" 
                 placeholder="Enter User Password"
                 ngModel
+                minlength="2"
+                maxlength="8"
+                #password="ngModel"
+                required
             >
-            <button class="form-button">Login</button>
+            <p><span class="error-p" *ngIf="password.invalid && password.touched">Please enter valid input</span></p>
+            <button [disabled]="userLogin.invalid" class="form-button">Login</button>
             <p>You don't have an account ? <a (click)="openSignUp()">Click here</a></p>
         </form>
     </div>

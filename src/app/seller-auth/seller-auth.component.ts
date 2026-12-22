@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SellerService } from '../services/seller.service';
 import { HttpClientModule } from '@angular/common/http';
-import { signUp } from '../data-type';
+import { login, signUp } from '../data-type';
 import { NgIf } from '@angular/common';
 
 @Component({
@@ -27,7 +27,7 @@ export class SellerAuthComponent implements OnInit {
     });
   }
 
-  login(data: signUp): void {
+  login(data: login): void {
     this.seller.userLogin(data)
     this.seller.isLoginError.subscribe((isError) => {
       if(isError){

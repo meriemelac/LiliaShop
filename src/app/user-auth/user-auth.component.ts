@@ -12,6 +12,7 @@ import { NgIf } from '@angular/common';
 })
 export class UserAuthComponent {
   showLogin: boolean = true
+  authError: String = ''
 
   constructor(private user: UserService){}
 
@@ -25,6 +26,11 @@ export class UserAuthComponent {
 
   login(data: login){
     this.user.userLogin(data)
+    this.user.invalidUserAuth.subscribe((isError) => {
+      if(isError){
+        this.authError = "Email or password is not correct"
+      }
+    })
   }
 
   openLogin(){
