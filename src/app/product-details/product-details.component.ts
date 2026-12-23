@@ -14,6 +14,11 @@ export class ProductDetailsComponent {
 
   productDetails: undefined | product;
   productQuantity: number=1;
+  removeCart = false
+
+  private get browserStorage(): Storage | undefined {
+    return typeof window === 'undefined' ? undefined : window.localStorage;
+  }
 
   constructor(private activeRoute: ActivatedRoute, private product: ProductService){}
 
@@ -21,6 +26,11 @@ export class ProductDetailsComponent {
     let id = this.activeRoute.snapshot.paramMap.get('id');
     id && this.product.getProduct(id).subscribe((result)=>{
       this.productDetails = result
+      const cartData = this.browserStorage?.getItem('localCart');
+      if (cartData) {
+        const items: product[] = JSON.parse(cartData);
+        this.removeCart = items.some((item) => item.id === result.id);
+      }
     })
   }
 
@@ -36,9 +46,15 @@ export class ProductDetailsComponent {
   addToCart(){
     if(this.productDetails){
       this.productDetails.quantity = this.productQuantity
-      if(localStorage.getItem('user')){
-        this.product.localAddToCart(this.productDetails)
+      if(this.browserStorage?.getItem('user')){
+        this.product.localAddToCart(this.productDetails);
+        this.removeCart = true;
       }
     }
+  }
+
+  removeFromCart(productId: number){
+    this.product.removeItemFromCart(productId)
+    this.removeCart = false;
   }
 }
