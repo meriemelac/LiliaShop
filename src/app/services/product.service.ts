@@ -1,4 +1,4 @@
-import { EventEmitter, Injectable } from '@angular/core';
+import {  EventEmitter, Injectable } from '@angular/core';
 import { product } from '../data-type';
 import { HttpClient } from '@angular/common/http';
 
@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root',
 })
 export class ProductService {
-  // cartData = new EventEmitter<product[]>([])
+  cartData = new EventEmitter<product[] | []>()
   
   constructor(private http:HttpClient){}
 
@@ -50,7 +50,7 @@ export class ProductService {
       cartData = JSON.parse(localCart);
       cartData.push(data)
       localStorage.setItem('localCart', JSON.stringify(cartData));
-      // this.cartData.emit(cartData)
+      this.cartData.emit(cartData)
     }
   }
 }

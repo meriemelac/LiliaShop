@@ -1,4 +1,5 @@
-import { EventEmitter, Injectable } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { EventEmitter, inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { login, signUp } from '../data-type';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -10,6 +11,7 @@ import { Router } from '@angular/router';
 })
 export class UserService {
   invalidUserAuth = new EventEmitter<boolean>(false)
+  private readonly platformId = inject(PLATFORM_ID);
 
   constructor(private http: HttpClient, private router: Router) { }
 
@@ -17,8 +19,10 @@ export class UserService {
     this.http.post('http://localhost:3000/users', user, { observe: 'response' })
       .subscribe((result) => {
         if (result) {
-          localStorage.setItem('user', JSON.stringify(result.body))
-          this.router.navigate(['/']);
+          if (isPlatformBrowser(this.platformId)) {
+            localStorage.setItem('user', JSON.stringify(result.body));
+            this.router.navigate(['/']);
+          }
         }
       })
   }
@@ -28,8 +32,10 @@ export class UserService {
       { observe: 'response' }
     ).subscribe((result: any)=> {
         if(result && result.body?.length){
-            localStorage.setItem('user', JSON.stringify(result.body[0]));
-            this.router.navigate(['/']);
+            if (isPlatformBrowser(this.platformId)) {
+              localStorage.setItem('user', JSON.stringify(result.body[0]));
+              this.router.navigate(['/']);
+            }
             this.invalidUserAuth.emit(false)
         }else{
             this.invalidUserAuth.emit(true)
@@ -38,7 +44,7 @@ export class UserService {
   }
 
   userAuthReload() {
-    if (localStorage.getItem('user')) {
+    if (isPlatformBrowser(this.platformId) && localStorage.getItem('user')) {
       this.router.navigate(['/']);
     }
   }

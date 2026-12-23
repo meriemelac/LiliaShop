@@ -1,6 +1,6 @@
 
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser, NgFor, NgIf, NgSwitch, NgSwitchCase, TitleCasePipe } from '@angular/common';
+import { Component } from '@angular/core';
+import { NgFor, NgIf, NgSwitch, NgSwitchCase, TitleCasePipe } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { ProductService } from '../services/product.service';
 import { product } from '../data-type';
@@ -19,9 +19,12 @@ export class HeaderComponent {
   searchResult: undefined | product[]
   cartItems = 0
 
+  private get browserStorage(): Storage | undefined {
+    return typeof window === 'undefined' ? undefined : window.localStorage;
+  }
+
   constructor(
     private route: Router,
-    @Inject(PLATFORM_ID) private platformId: Object,
     private product: ProductService
   ) {
     this.route.events.subscribe((val: any) => {
@@ -29,16 +32,17 @@ export class HeaderComponent {
       if (val.url) {
         console.warn(val.url);
 
-        if (isPlatformBrowser(this.platformId)) {
+        const storage = this.browserStorage;
+        if (storage) {
 
-          if (localStorage.getItem('seller') && val.url.includes('seller')) {
-            let sellerStore = localStorage.getItem('seller');
+          if (storage.getItem('seller') && val.url.includes('seller')) {
+            let sellerStore = storage.getItem('seller');
             let sellerData = sellerStore && JSON.parse(sellerStore)[0];
             this.sellerName = sellerData.name;
             this.menuType = 'seller';
           }
-          else if (localStorage.getItem('user')) {
-            let userStore = localStorage.getItem('user');
+          else if (storage.getItem('user')) {
+            let userStore = storage.getItem('user');
             let userData = userStore && JSON.parse(userStore);
             this.userName = userData.name;
             this.menuType = 'user'
@@ -48,22 +52,25 @@ export class HeaderComponent {
         }
       }
     });
-    // let cartData = localStorage.getItem('localCart')
-    // if(cartData){
-    //   this.cartItems = JSON.parse(cartData).length
-    // }
-    // this.product.cartData.subscribe((items)=>{
-    //   this.cartItems = items.length
-    // })
+    const storage = this.browserStorage;
+    if (storage) {
+      const cartData = storage.getItem('localCart');
+      if (cartData) {
+        this.cartItems = JSON.parse(cartData).length;
+      }
+    }
+    this.product.cartData.subscribe((items)=>{
+      this.cartItems = items.length
+    })
   }
 
   logout() {
-    localStorage.removeItem('seller')
+    this.browserStorage?.removeItem('seller')
     this.route.navigate(['/'])
   }
 
   userLogout() {
-    localStorage.removeItem('user')
+    this.browserStorage?.removeItem('user')
     this.route.navigate(['/user-auth'])
   }
 
