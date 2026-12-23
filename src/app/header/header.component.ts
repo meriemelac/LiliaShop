@@ -17,7 +17,7 @@ export class HeaderComponent {
   sellerName: string = "";
   userName: string = "";
   searchResult: undefined | product[]
-
+  cartItems = 0
 
   constructor(
     private route: Router,
@@ -37,47 +37,54 @@ export class HeaderComponent {
             this.sellerName = sellerData.name;
             this.menuType = 'seller';
           }
-          else if(localStorage.getItem('user')){
+          else if (localStorage.getItem('user')) {
             let userStore = localStorage.getItem('user');
             let userData = userStore && JSON.parse(userStore);
             this.userName = userData.name;
             this.menuType = 'user'
           } else {
             this.menuType = 'default';
-          }          
+          }
         }
       }
     });
+    // let cartData = localStorage.getItem('localCart')
+    // if(cartData){
+    //   this.cartItems = JSON.parse(cartData).length
+    // }
+    // this.product.cartData.subscribe((items)=>{
+    //   this.cartItems = items.length
+    // })
   }
 
-  logout(){
+  logout() {
     localStorage.removeItem('seller')
     this.route.navigate(['/'])
   }
 
-  userLogout(){
+  userLogout() {
     localStorage.removeItem('user')
     this.route.navigate(['/user-auth'])
   }
 
-  searchProduct(query: KeyboardEvent){
-    if(query){
+  searchProduct(query: KeyboardEvent) {
+    if (query) {
       const element = query.target as HTMLInputElement;
-      this.product.searchProduct(element.value).subscribe((result)=>{
+      this.product.searchProduct(element.value).subscribe((result) => {
         this.searchResult = result
       })
     }
   }
 
-  hideSearch(){
+  hideSearch() {
     this.searchResult = undefined
   }
 
-  redirectToDetails(id: number){
-    this.route.navigate(['/product-details/'+id])
+  redirectToDetails(id: number) {
+    this.route.navigate(['/product-details/' + id])
   }
 
-  submitSearch(val: string){
+  submitSearch(val: string) {
     this.route.navigate([`search/${val}`])
   }
 }

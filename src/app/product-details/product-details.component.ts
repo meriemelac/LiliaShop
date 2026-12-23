@@ -32,4 +32,13 @@ export class ProductDetailsComponent {
       this.productQuantity -= 1
     }
   }
+
+  addToCart(){
+    if(this.productDetails){
+      this.productDetails.quantity = this.productQuantity
+      if(localStorage.getItem('user')){
+        this.product.localAddToCart(this.productDetails)
+      }
+    }
+  }
 }
