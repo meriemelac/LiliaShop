@@ -16,6 +16,19 @@ export interface product{
     color: string,
     image: string,
     description: string,
-    id: number
+    id: number,
     quantity: undefined | number
+}
+
+export interface cart{
+    name: string,
+    price: number,
+    category: string,
+    color: string,
+    image: string,
+    description: string,
+    id: number | undefined,
+    quantity: undefined | number,
+    productId: number,
+    userId: number
 }

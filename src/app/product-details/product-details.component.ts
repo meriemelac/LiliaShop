@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ProductService } from '../services/product.service';
 import { ActivatedRoute } from '@angular/router';
-import { product } from '../data-type';
+import { cart, product } from '../data-type';
 import { NgIf } from '@angular/common';
 
 @Component({
@@ -49,6 +49,20 @@ export class ProductDetailsComponent {
       if(this.browserStorage?.getItem('user')){
         this.product.localAddToCart(this.productDetails);
         this.removeCart = true;
+      }else{
+        let user = localStorage.getItem('user');
+        let userId = user && JSON.parse(user).id;
+        let cartData: cart = {
+            ...this.productDetails,
+            productId: this.productDetails.id,
+            userId,
+        }
+        delete cartData.id
+        this.product.addToCart(cartData).subscribe((result)=>{
+          if(result){
+            alert("Product is added to cart")
+          }
+        })
       }
     }
   }
