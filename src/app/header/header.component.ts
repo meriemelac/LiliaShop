@@ -72,6 +72,7 @@ export class HeaderComponent {
   userLogout() {
     this.browserStorage?.removeItem('user')
     this.route.navigate(['/user-auth'])
+    this.product.cartData.emit([])
   }
 
   searchProduct(query: KeyboardEvent) {

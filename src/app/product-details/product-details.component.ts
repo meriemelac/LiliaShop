@@ -31,9 +31,24 @@ export class ProductDetailsComponent {
         const items: product[] = JSON.parse(cartData);
         this.removeCart = items.some((item) => item.id === result.id);
       }
+
+      let user = localStorage.getItem('user');
+      if(user){
+        let userId = user && JSON.parse(user).id;
+        this.product.getCartList(userId)
+
+        this.product.cartData.subscribe((result)=>{
+          let item = result.filter((item: product)=>{
+            id?.toString() === item.productId?.toString()
+          })
+          if(item.length){
+            this.removeCart = true
+          }
+        })
+      }
     })
   }
-
+ 
   handleQuantity(val: string){
     if(this.productQuantity<20 && val=='plus'){
       this.productQuantity += 1
@@ -60,7 +75,8 @@ export class ProductDetailsComponent {
         delete cartData.id
         this.product.addToCart(cartData).subscribe((result)=>{
           if(result){
-            alert("Product is added to cart")
+            this.product.getCartList(userId)
+            this.removeCart = true
           }
         })
       }
