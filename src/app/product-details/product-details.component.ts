@@ -14,7 +14,8 @@ export class ProductDetailsComponent {
 
   productDetails: undefined | product;
   productQuantity: number=1;
-  removeCart = false
+  removeCart = false;
+  cartData: product | undefined
 
   private get browserStorage(): Storage | undefined {
     return typeof window === 'undefined' ? undefined : window.localStorage;
@@ -32,7 +33,7 @@ export class ProductDetailsComponent {
         this.removeCart = items.some((item) => item.id === result.id);
       }
 
-      let user = localStorage.getItem('user');
+      const user = this.browserStorage?.getItem('user');
       if(user){
         let userId = user && JSON.parse(user).id;
         this.product.getCartList(userId)
@@ -42,6 +43,7 @@ export class ProductDetailsComponent {
             id?.toString() === item.productId?.toString()
           })
           if(item.length){
+            this.cartData = item[0]
             this.removeCart = true
           }
         })
@@ -61,12 +63,9 @@ export class ProductDetailsComponent {
   addToCart(){
     if(this.productDetails){
       this.productDetails.quantity = this.productQuantity
-      if(this.browserStorage?.getItem('user')){
-        this.product.localAddToCart(this.productDetails);
-        this.removeCart = true;
-      }else{
-        let user = localStorage.getItem('user');
-        let userId = user && JSON.parse(user).id;
+      const user = this.browserStorage?.getItem('user');
+      if(user){
+        const userId = JSON.parse(user).id;
         let cartData: cart = {
             ...this.productDetails,
             productId: this.productDetails.id,
@@ -79,12 +78,27 @@ export class ProductDetailsComponent {
             this.removeCart = true
           }
         })
+      }else{
+        this.product.localAddToCart(this.productDetails);
+        this.removeCart = true;
       }
     }
   }
 
   removeFromCart(productId: number){
-    this.product.removeItemFromCart(productId)
+    if(!this.browserStorage?.getItem('user')){
+      this.product.removeItemFromCart(productId)
+      this.removeCart = false;
+    }
+    else{
+      this.cartData && this.product.removeToCart(this.cartData.id).subscribe((result)=>{
+        const user = this.browserStorage?.getItem('user');
+        if(user){
+          const userId = JSON.parse(user).id;
+          this.product.getCartList(userId)
+        }
+      })
+    }
     this.removeCart = false;
   }
 }
