@@ -6,9 +6,13 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root',
 })
 export class ProductService {
-  cartData = new EventEmitter<product[] | []>()
+  cartData = new EventEmitter<product[] | []>();
+
+  private get browserStorage(): Storage | undefined {
+    return typeof window === 'undefined' ? undefined : window.localStorage;
+  }
   
-  constructor(private http:HttpClient){}
+  constructor(private http: HttpClient) {}
 
   addProduct(data: product){
     return this.http.post('http://localhost:3000/products', data);
@@ -42,29 +46,39 @@ export class ProductService {
   }
 
   localAddToCart(data: product){
-    let cartData = []
-    let localCart = localStorage.getItem('localCart');
+    const storage = this.browserStorage;
+    if (!storage) {
+      return;
+    }
+
+    const localCart = storage.getItem('localCart');
+    let cartData: product[] = [];
     if(!localCart){
-      localStorage.setItem('localCart', JSON.stringify([data]));
+      storage.setItem('localCart', JSON.stringify([data]));
       this.cartData.emit([data])
 
     }else{
       cartData = JSON.parse(localCart);
       cartData.push(data)
-      localStorage.setItem('localCart', JSON.stringify(cartData));
+      storage.setItem('localCart', JSON.stringify(cartData));
       this.cartData.emit(cartData)
     }
   }
 
   removeItemFromCart(productId: number){
-    let cartData = localStorage.getItem('localCart');
+    const storage = this.browserStorage;
+    if (!storage) {
+      return;
+    }
+
+    const cartData = storage.getItem('localCart');
     if(cartData){
-      let items: product[] = JSON.parse(cartData);
-      items = items.filter((item: product)=>{
-        productId !== item.id 
-      })
-      localStorage.setItem('localCart', JSON.stringify(items));
-      this.cartData.emit(items)
+      const items: product[] = JSON.parse(cartData);
+      const filteredItems = items.filter((item: product) =>
+        productId !== item.id
+      )
+      storage.setItem('localCart', JSON.stringify(filteredItems));
+      this.cartData.emit(filteredItems);
     }
   }
 
@@ -83,6 +97,21 @@ export class ProductService {
   }
 
   removeToCart(cartId: number){
-    return this.http.delete('http://localhost:3000/cart' + cartId);
+    return this.http.delete(`http://localhost:3000/cart/${cartId}`);
+  }
+
+  currentCart(){
+    const storage = this.browserStorage;
+    if (!storage) {
+      return;
+    }
+
+    const userStore = storage.getItem('user');
+    const userData = userStore && JSON.parse(userStore);
+    if (!userData) {
+      return;
+    }
+
+    return this.http.get<cart[]>(`http://localhost:3000/cart?userId=${userData.id}`);
   }
 }
