@@ -1,0 +1,8 @@
+.order{
+    border-bottom: 1px solid #ddd;
+    padding: 10px;
+}
+
+.order img{
+    height: 100px;
+}

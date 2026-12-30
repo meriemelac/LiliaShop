@@ -27,6 +27,7 @@
             <li><a>{{ userName | titlecase }}</a></li>
             <li><a (click)="userLogout()">Logout</a></li>
             <li><a routerLink="/cart-page">Cart({{cartItems}})</a></li>
+            <li><a routerLink="/my-orders">My Orders</a></li>
         </ul>
         <ul *ngSwitchCase="'seller'">
             <li><a routerLink="/seller-add-product">Add Product</a></li>
