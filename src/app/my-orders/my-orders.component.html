@@ -17,18 +17,18 @@
             <span>Cancel Order</span>
         </div>
     </div>
-    <div class="row order">
+    <div class="row order" *ngFor="let order of orderData">
         <div class="col-sm-2">
             <img src="https://m.media-amazon.com/images/I/71LkVdidCgL._AC_.jpg" alt="">
         </div>
         <div class="col-sm-2">
-            <span>Price</span>
+            <span>#{{order.id}}</span>
         </div>
         <div class="col-sm-2">
-            <span>Status</span>
+            <span>{{order.totalPrice}}</span>
         </div>
         <div class="col-sm-2">
-            <span>Cancel Order</span>
+            <span>mp</span>
         </div>
         <div class="col-sm-2">
             <button class="form-button">Cancel Order</button>

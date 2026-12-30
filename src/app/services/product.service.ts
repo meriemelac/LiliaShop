@@ -118,4 +118,25 @@ export class ProductService {
   orderNow(data: order){
     return this.http.post(`http://localhost:3000/orders`, data);
   }
+
+  orderList(){
+    const storage = this.browserStorage;
+    if (!storage) {
+      return;
+    }
+
+    const userStore = storage.getItem('user');
+    const userData = userStore && JSON.parse(userStore);
+    if (!userData) {
+      return;
+    }
+    
+    return this.http.get<order[]>(`http://localhost:3000/orders?userId=${userData.id}`);
+  }
+
+  deleteCartItems(cartId: number){
+    return this.http.delete(`http://localhost:3000/cart/${cartId}`).subscribe((result)=>{
+      this.cartData.emit([]);
+    });
+  }
 }
